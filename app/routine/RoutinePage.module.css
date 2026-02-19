@@ -1,0 +1,283 @@
+.page { display: flex; flex-direction: column; gap: 20px; }
+.pageHeader { display: flex; align-items: flex-start; justify-content: space-between; }
+.pageTitle { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--text-primary); }
+.pageSubtitle { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; }
+.headerActions { display: flex; gap: 8px; }
+
+/* Controls */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.controlSelect {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 9px 28px 9px 12px;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23545c72'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 16px;
+}
+.controlSelect:focus { outline: none; border-color: var(--accent-gold); }
+
+.routineLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-left: 4px;
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.legendLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid;
+  font-size: 0.72rem;
+}
+
+.legendDot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.legendCode { font-family: var(--font-mono); font-weight: 700; color: var(--text-primary); }
+.legendName { color: var(--text-secondary); }
+.legendTeacher { color: var(--text-muted); font-family: var(--font-mono); }
+
+/* Table */
+.tableContainer {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.tableWrapper { overflow-x: auto; }
+
+.timetable { width: 100%; border-collapse: collapse; min-width: 800px; }
+
+.timeHeader, .dayHeader {
+  padding: 12px 8px;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.timeHeader { text-align: left; padding-left: 16px; width: 100px; }
+
+.timeRow { border-bottom: 1px solid var(--border); }
+.timeRow:last-child { border-bottom: none; }
+.timeRow:hover { background: rgba(240, 180, 41, 0.02); }
+
+.timeLabel {
+  padding: 12px 8px 12px 16px;
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  background: var(--bg-elevated);
+  border-right: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.slot {
+  padding: 6px;
+  vertical-align: middle;
+  border-right: 1px solid var(--border);
+  height: 56px;
+}
+.slot:last-child { border-right: none; }
+
+.slotEditable { cursor: pointer; }
+.slotEditable:hover { background: rgba(240, 180, 41, 0.05); }
+.slotSelected { background: rgba(240, 180, 41, 0.1) !important; }
+
+.slotContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid;
+  position: relative;
+  height: 100%;
+  justify-content: center;
+}
+
+.slotCode { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; }
+.slotTeacher { font-size: 0.65rem; color: var(--text-muted); }
+
+.clearSlotBtn {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--rose-dim);
+  border: none;
+  color: var(--rose);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.slotContent:hover .clearSlotBtn { opacity: 1; }
+
+.emptySlot {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--border-strong);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.emptySlotView { height: 100%; }
+
+/* Subject Picker */
+.subjectPicker {
+  background: var(--bg-card);
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  animation: fadeIn 0.2s ease;
+}
+
+.pickerTitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+.pickerTitle strong { color: var(--text-primary); }
+
+.pickerGrid {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pickerSubject {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--bg-elevated);
+  border: 1px solid;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.pickerSubject:hover { background: var(--bg-hover); transform: translateY(-1px); }
+
+.pickerDot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.pickerCode { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; }
+.pickerName { font-size: 0.75rem; color: var(--text-secondary); }
+.pickerTeacher { font-size: 0.68rem; color: var(--text-muted); font-family: var(--font-mono); }
+
+.pickerSection {
+  margin: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pickerLabel {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.pickerSelect {
+  padding: 0.75rem 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.pickerSelect:hover {
+  border-color: #9c27b0;
+  box-shadow: 0 0 0 3px rgba(156, 39, 176, 0.1);
+}
+
+.pickerSelect:focus {
+  outline: none;
+  border-color: #9c27b0;
+  box-shadow: 0 0 0 3px rgba(156, 39, 176, 0.15);
+}
+
+.teacherNote {
+  font-size: 0.85rem;
+  color: #9c27b0;
+  margin-top: 0.5rem;
+  font-weight: 500;
+  background: rgba(156, 39, 176, 0.08);
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  border-left: 3px solid #9c27b0;
+}
+
+.pickerCancel {
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.pickerCancel:hover {
+  border-color: var(--rose);
+  color: var(--rose);
+  background: var(--rose-dim);
+}

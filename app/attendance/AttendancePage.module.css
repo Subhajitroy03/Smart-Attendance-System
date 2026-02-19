@@ -1,0 +1,263 @@
+.page { display: flex; flex-direction: column; gap: 24px; }
+
+.pageHeader { display: flex; align-items: flex-start; justify-content: space-between; }
+.pageTitle { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--text-primary); }
+.pageSubtitle { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; }
+
+/* Controls */
+.controlsCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+}
+
+.controlsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.controlField { display: flex; flex-direction: column; gap: 6px; }
+
+.controlLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.controlSelect, .controlInput {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23545c72'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+  padding-right: 32px;
+  transition: border-color var(--transition-fast);
+}
+
+.controlInput { background-image: none; padding-right: 12px; }
+.controlSelect:focus, .controlInput:focus { outline: none; border-color: var(--accent-gold); }
+
+.selectedSubjectInfo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.selectedSubjectInfo svg { color: var(--indigo-light); flex-shrink: 0; }
+
+/* Stats */
+.attendanceStats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.statPill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.statPillDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.markAllBtns { display: flex; gap: 6px; margin-left: auto; }
+
+.markAllBtn {
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  border: 1px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.markAllPresent { background: var(--green-dim); color: var(--green); border-color: rgba(16,185,129,0.3); }
+.markAllPresent:hover { background: rgba(16,185,129,0.25); }
+.markAllAbsent { background: var(--rose-dim); color: var(--rose); border-color: rgba(244,63,94,0.3); }
+.markAllAbsent:hover { background: rgba(244,63,94,0.25); }
+
+/* Student List */
+.studentListCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.listHeader {
+  display: grid;
+  grid-template-columns: 60px 1fr 160px 140px;
+  gap: 12px;
+  padding: 12px 20px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.studentList { max-height: 480px; overflow-y: auto; }
+
+.studentRow {
+  display: grid;
+  grid-template-columns: 60px 1fr 160px 140px;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition-fast);
+}
+
+.studentRow:last-child { border-bottom: none; }
+.studentRow:hover { background: var(--bg-elevated); }
+.studentRow.submitted { opacity: 0.8; }
+
+.rollNum {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.studentName {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.uniRoll {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Status Toggle */
+.statusToggle { display: flex; gap: 4px; justify-content: center; }
+
+.statusBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: var(--font-body);
+  color: var(--text-muted);
+  transition: all var(--transition-fast);
+}
+
+.statusBtn:hover { border-color: var(--border-strong); color: var(--text-primary); }
+
+.statusPresent {
+  background: var(--green-dim);
+  border-color: rgba(16,185,129,0.5);
+  color: var(--green);
+  box-shadow: 0 0 0 2px rgba(16,185,129,0.2);
+}
+
+.statusLate {
+  background: var(--accent-gold-dim);
+  border-color: rgba(240,180,41,0.5);
+  color: var(--accent-gold);
+  box-shadow: 0 0 0 2px rgba(240,180,41,0.2);
+}
+
+.statusAbsent {
+  background: var(--rose-dim);
+  border-color: rgba(244,63,94,0.5);
+  color: var(--rose);
+  box-shadow: 0 0 0 2px rgba(244,63,94,0.2);
+}
+
+/* Footer */
+.listFooter {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-elevated);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.submittedBadge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.editBtn {
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.editBtn:hover { color: var(--text-primary); background: var(--bg-hover); }
+
+/* Empty State */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 64px 32px;
+  background: var(--bg-card);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.emptyState svg { color: var(--border-strong); }
+.emptyState p { font-size: 0.9rem; max-width: 360px; line-height: 1.6; }
+
+@media (max-width: 900px) {
+  .controlsGrid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  .controlsGrid { grid-template-columns: 1fr; }
+  .listHeader, .studentRow { grid-template-columns: 50px 1fr 120px; }
+  .listHeader span:nth-child(3),
+  .studentRow > .uniRoll { display: none; }
+}
