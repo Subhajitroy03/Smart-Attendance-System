@@ -1,8 +1,5 @@
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import DashboardClient from './DashboardClient';
 
-export default async function DashboardPage() {
-  const session = await getServerSession(authOptions);
-  return <DashboardClient adminName={session?.user?.name || 'Admin'} />;
+export default function DashboardPage() {
+  return <DashboardClient adminName="Admin" />;
 }

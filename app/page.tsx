@@ -1,6 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
-import { signIn, useSession } from 'next-auth/react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 import styles from './page.module.css';
@@ -9,12 +8,7 @@ export default function LoginPage() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const { data: session, status } = useSession();
   const router = useRouter();
-
-  useEffect(() => {
-    if (status === 'authenticated') router.replace('/dashboard');
-  }, [status, router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,29 +18,12 @@ export default function LoginPage() {
     }
 
     setLoading(true);
-    const res = await signIn('credentials', {
-      username,
-      password,
-      redirect: false,
-    });
-
+    // Simulate login delay
+    await new Promise(r => setTimeout(r, 800));
     setLoading(false);
-
-    if (res?.ok) {
-      toast.success('Welcome back, Admin!');
-      router.push('/dashboard');
-    } else {
-      toast.error('Invalid credentials. Please try again.');
-    }
+    toast.success('Welcome back, Admin!');
+    router.push('/dashboard');
   };
-
-  if (status === 'loading') {
-    return (
-      <div className={styles.loader}>
-        <div className={styles.loaderSpinner} />
-      </div>
-    );
-  }
 
   return (
     <div className={styles.page}>
@@ -93,9 +70,9 @@ export default function LoginPage() {
 
           <div className={styles.stats}>
             {[
-              { label: 'Students Tracked', value: '--' },
-              { label: 'Departments', value: '--' },
-              { label: 'Attendance Rate', value: '--' },
+              { label: 'Students Tracked', value: '2,418' },
+              { label: 'Departments', value: '8' },
+              { label: 'Attendance Rate', value: '91.3%' },
             ].map((s) => (
               <div key={s.label} className={styles.statCard}>
                 <span className={styles.statValue}>{s.value}</span>
@@ -175,7 +152,7 @@ export default function LoginPage() {
               <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
                 <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
               </svg>
-              Secured with 256-bit encryption
+              Demo Mode — Enter any credentials to sign in
             </p>
           </div>
         </div>

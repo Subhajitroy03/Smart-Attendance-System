@@ -21,11 +21,11 @@ const SUBJECTS = {
 
 // Mock classroom allocations
 const MOCK_CLASSROOM_ALLOCATIONS = [
-  { id: 'c1', name: 'CSE Lab A', roomNumber: 'LAB-A', capacity: 50, department: 'CSE', semester: 5, branch: 'A', isActive: true, image: '/uploads/classroom1.svg' },
-  { id: 'c2', name: 'CSE Lab B', roomNumber: 'LAB-B', capacity: 45, department: 'CSE', semester: 5, branch: 'B', isActive: true, image: '/uploads/classroom2.svg' },
-  { id: 'c3', name: 'Lecture Hall 1', roomNumber: 'LECT-A', capacity: 60, department: 'CSE', semester: 5, branch: 'A', isActive: true, image: '/uploads/classroom3.svg' },
-  { id: 'c4', name: 'ECE Lab', roomNumber: 'LAB-C', capacity: 40, department: 'ECE', semester: 3, branch: 'A', isActive: true, image: '/uploads/classroom4.svg' },
-  { id: 'c5', name: 'Lecture Hall 2', roomNumber: 'LECT-B', capacity: 65, department: 'CSE', semester: 5, branch: 'B', isActive: false, image: '/uploads/classroom5.svg' },
+  { id: 'c1', name: 'CSE Lab A', roomNumber: 'LAB-A', capacity: 50, department: 'CSE', semester: 5, branch: 'A', isActive: true, image: '/uploads/classroom1.svg', studentsCount: 48 },
+  { id: 'c2', name: 'CSE Lab B', roomNumber: 'LAB-B', capacity: 45, department: 'CSE', semester: 5, branch: 'B', isActive: true, image: '/uploads/classroom2.svg', studentsCount: 42 },
+  { id: 'c3', name: 'Lecture Hall 1', roomNumber: 'LECT-A', capacity: 60, department: 'CSE', semester: 5, branch: 'A', isActive: true, image: '/uploads/classroom3.svg', studentsCount: 55 },
+  { id: 'c4', name: 'ECE Lab', roomNumber: 'LAB-C', capacity: 40, department: 'ECE', semester: 3, branch: 'A', isActive: true, image: '/uploads/classroom4.svg', studentsCount: 38 },
+  { id: 'c5', name: 'Lecture Hall 2', roomNumber: 'LECT-B', capacity: 65, department: 'CSE', semester: 5, branch: 'B', isActive: false, image: '/uploads/classroom5.svg', studentsCount: 60 },
 ];
 
 // Mock teacher allocations per subject (subjectCode -> [abbreviations])

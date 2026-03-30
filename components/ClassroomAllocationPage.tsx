@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import toast from 'react-hot-toast';
 import styles from './ClassroomAllocationPage.module.css';
 
@@ -13,8 +13,16 @@ interface ClassroomAllocation {
   isActive: boolean;
 }
 
+const DEMO_ALLOCATIONS: ClassroomAllocation[] = [
+  { _id: '1', classroomName: 'CSE Lab A', classroomNumber: 'LAB-A', capacity: 50, department: 'CSE', semester: 5, branch: 'A', isActive: true },
+  { _id: '2', classroomName: 'CSE Lab B', classroomNumber: 'LAB-B', capacity: 45, department: 'CSE', semester: 5, branch: 'B', isActive: true },
+  { _id: '3', classroomName: 'Lecture Hall 1', classroomNumber: 'LECT-A', capacity: 60, department: 'CSE', semester: 5, branch: 'A', isActive: true },
+  { _id: '4', classroomName: 'ECE Lab', classroomNumber: 'LAB-C', capacity: 40, department: 'ECE', semester: 3, branch: 'A', isActive: true },
+  { _id: '5', classroomName: 'Lecture Hall 2', classroomNumber: 'LECT-B', capacity: 65, department: 'CSE', semester: 5, branch: 'B', isActive: false },
+];
+
 export default function ClassroomAllocationPage() {
-  const [allocations, setAllocations] = useState<ClassroomAllocation[]>([]);
+  const [allocations, setAllocations] = useState<ClassroomAllocation[]>(DEMO_ALLOCATIONS);
   const [loading, setLoading] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -27,25 +35,6 @@ export default function ClassroomAllocationPage() {
     semester: '',
     branch: '',
   });
-
-  useEffect(() => {
-    fetchAllocations();
-  }, []);
-
-  const fetchAllocations = async () => {
-    setLoading(true);
-    try {
-      const res = await fetch('/api/allocations/classroom');
-      if (!res.ok) throw new Error('Failed to fetch');
-      const { data } = await res.json();
-      setAllocations(data);
-    } catch (err) {
-      console.error('Error fetching allocations:', err);
-      toast.error('Failed to load classroom allocations');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -73,63 +62,57 @@ export default function ClassroomAllocationPage() {
     }
 
     setLoading(true);
-    try {
-      const payload = {
-        ...formData,
+    await new Promise(r => setTimeout(r, 600));
+
+    if (editingId) {
+      setAllocations(prev =>
+        prev.map(a =>
+          a._id === editingId
+            ? {
+                ...a,
+                classroomName: formData.classroomName,
+                classroomNumber: formData.classroomNumber,
+                capacity: parseInt(formData.capacity),
+                department: formData.department,
+                semester: parseInt(formData.semester),
+                branch: formData.branch,
+              }
+            : a
+        )
+      );
+      toast.success('Classroom allocation updated');
+    } else {
+      const newAllocation: ClassroomAllocation = {
+        _id: Date.now().toString(),
+        classroomName: formData.classroomName,
+        classroomNumber: formData.classroomNumber,
         capacity: parseInt(formData.capacity),
+        department: formData.department,
         semester: parseInt(formData.semester),
+        branch: formData.branch,
+        isActive: true,
       };
-
-      const res = await fetch('/api/allocations/classroom', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      if (!res.ok) {
-        const { error } = await res.json();
-        throw new Error(error);
-      }
-
+      setAllocations(prev => [...prev, newAllocation]);
       toast.success('Classroom allocated successfully');
-      setFormData({
-        classroomName: '',
-        classroomNumber: '',
-        capacity: '',
-        department: '',
-        semester: '',
-        branch: '',
-      });
-      setShowForm(false);
-      fetchAllocations();
-    } catch (err: any) {
-      console.error('Error allocating classroom:', err);
-      toast.error(err.message || 'Failed to allocate classroom');
-    } finally {
-      setLoading(false);
     }
+
+    setFormData({
+      classroomName: '',
+      classroomNumber: '',
+      capacity: '',
+      department: '',
+      semester: '',
+      branch: '',
+    });
+    setShowForm(false);
+    setEditingId(null);
+    setLoading(false);
   };
 
-  const handleDelete = async (id: string) => {
-    if (
-      !confirm(
-        'Are you sure you want to remove this classroom allocation?'
-      )
-    )
-      return;
-
-    try {
-      const res = await fetch(`/api/allocations/classroom?id=${id}`, {
-        method: 'DELETE',
-      });
-
-      if (!res.ok) throw new Error('Failed to delete');
-      toast.success('Classroom allocation removed');
-      fetchAllocations();
-    } catch (err) {
-      console.error('Error deleting:', err);
-      toast.error('Failed to remove allocation');
-    }
+  const handleDelete = (id: string) => {
+    if (!confirm('Are you sure you want to remove this classroom allocation?')) return;
+    setAllocations(prev => prev.filter(a => a._id !== id));
+    toast.success('Classroom allocation removed');
   };
 
   const handleEdit = (allocation: ClassroomAllocation) => {
@@ -273,9 +256,7 @@ export default function ClassroomAllocationPage() {
       )}
 
       <div className={styles.content}>
-        {loading && !showForm ? (
-          <div className={styles.loading}>Loading allocations...</div>
-        ) : allocations.length === 0 ? (
+        {allocations.length === 0 ? (
           <div className={styles.empty}>
             <p>No classroom allocations yet.</p>
             <button

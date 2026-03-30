@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   BarChart, Bar, Cell
@@ -56,49 +56,15 @@ const CustomTooltip = ({ active, payload, label }: {
 };
 
 export default function DashboardClient({ adminName }: { adminName: string }) {
-  const [stats, setStats] = useState<DashStats>({
-    totalStudents: 0,
-    totalTeachers: 0,
-    totalSubjects: 0,
-    avgAttendance: 0,
-    recentNotifications: 0,
-    lowAttendanceCount: 0,
+  const [stats] = useState<DashStats>({
+    totalStudents: 2418,
+    totalTeachers: 94,
+    totalSubjects: 136,
+    avgAttendance: 91.3,
+    recentNotifications: 7,
+    lowAttendanceCount: 58,
   });
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchStats = async () => {
-      try {
-        const res = await fetch('/api/dashboard/stats');
-        if (res.ok) {
-          const data = await res.json();
-          setStats(data);
-        } else {
-          // Demo values
-          setStats({
-            totalStudents: 2418,
-            totalTeachers: 94,
-            totalSubjects: 136,
-            avgAttendance: 91.3,
-            recentNotifications: 7,
-            lowAttendanceCount: 58,
-          });
-        }
-      } catch {
-        setStats({
-          totalStudents: 2418,
-          totalTeachers: 94,
-          totalSubjects: 136,
-          avgAttendance: 91.3,
-          recentNotifications: 7,
-          lowAttendanceCount: 58,
-        });
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchStats();
-  }, []);
+  const loading = false;
 
   const statCards = [
     {

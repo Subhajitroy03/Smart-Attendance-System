@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import toast from 'react-hot-toast';
 import styles from './SubjectTeacherAllocation.module.css';
 
@@ -9,7 +9,7 @@ interface Teacher {
 }
 
 interface Subject {
-  _id: string;
+  _id?: string;
   subjectCode: string;
   subjectName: string;
   semester: number;
@@ -24,6 +24,7 @@ interface Allocation {
     _id: string;
     subjectCode: string;
     subjectName: string;
+    semester?: number;
   };
   isVerified: boolean;
 }
@@ -33,50 +34,23 @@ interface SubjectTeacherAllocationProps {
   onAllocationUpdated?: () => void;
 }
 
+const DEMO_TEACHERS: Teacher[] = [
+  { _id: 't1', name: 'Dr. Ananya Bose', abbreviation: 'ANB' },
+  { _id: 't2', name: 'Prof. Rakesh Gupta', abbreviation: 'RKG' },
+  { _id: 't3', name: 'Dr. Meera Joshi', abbreviation: 'MRJ' },
+  { _id: 't4', name: 'Prof. Sanjay Das', abbreviation: 'SND' },
+  { _id: 't5', name: 'Dr. Priya Roy', abbreviation: 'PRY' },
+  { _id: 't6', name: 'Dr. Mita Sen', abbreviation: 'MTS' },
+];
+
 export default function SubjectTeacherAllocation({
   subjects,
   onAllocationUpdated,
 }: SubjectTeacherAllocationProps) {
   const [selectedSubject, setSelectedSubject] = useState<string>('');
-  const [availableTeachers, setAvailableTeachers] = useState<Teacher[]>([]);
+  const [availableTeachers] = useState<Teacher[]>(DEMO_TEACHERS);
   const [allocations, setAllocations] = useState<Allocation[]>([]);
   const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    fetchTeachers();
-  }, []);
-
-  useEffect(() => {
-    if (selectedSubject) {
-      fetchAllocationsForSubject(selectedSubject);
-    }
-  }, [selectedSubject]);
-
-  const fetchTeachers = async () => {
-    try {
-      const res = await fetch('/api/teachers');
-      if (!res.ok) throw new Error('Failed to fetch');
-      const { data } = await res.json();
-      setAvailableTeachers(data);
-    } catch (err) {
-      console.error('Error fetching teachers:', err);
-      toast.error('Failed to load teachers');
-    }
-  };
-
-  const fetchAllocationsForSubject = async (subjectId: string) => {
-    try {
-      const res = await fetch(
-        `/api/allocations/teacher-subject?subjectId=${subjectId}`
-      );
-      if (!res.ok) throw new Error('Failed to fetch');
-      const { data } = await res.json();
-      setAllocations(data);
-    } catch (err) {
-      console.error('Error fetching allocations:', err);
-      toast.error('Failed to load allocations');
-    }
-  };
 
   const handleTeacherSelect = async (teacherId: string) => {
     const subject = subjects.find((s) => s._id === selectedSubject);
@@ -85,64 +59,46 @@ export default function SubjectTeacherAllocation({
       return;
     }
 
+    // Check if already allocated
+    if (allocations.some(a => a.teacherId._id === teacherId && a.subjectId._id === selectedSubject)) {
+      toast.error('Teacher already allocated to this subject');
+      return;
+    }
+
     setLoading(true);
-    try {
-      const res = await fetch('/api/allocations/teacher-subject', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          teacherId,
-          subjectId: selectedSubject,
-          department: subject.department,
-          semester: subject.semester,
-          isVerified: true,
-        }),
-      });
+    await new Promise(r => setTimeout(r, 400));
 
-      if (!res.ok) {
-        const { error } = await res.json();
-        throw new Error(error);
-      }
+    const teacher = availableTeachers.find(t => t._id === teacherId);
+    if (!teacher) return;
 
-      toast.success('Teacher allocated successfully');
-      fetchAllocationsForSubject(selectedSubject);
-      onAllocationUpdated?.();
-    } catch (err: any) {
-      console.error('Error allocating teacher:', err);
-      toast.error(err.message || 'Failed to allocate teacher');
-    } finally {
-      setLoading(false);
-    }
+    const newAllocation: Allocation = {
+      _id: Date.now().toString(),
+      teacherId: teacher,
+      subjectId: {
+        _id: selectedSubject,
+        subjectCode: subject.subjectCode,
+        subjectName: subject.subjectName,
+        semester: subject.semester,
+      },
+      isVerified: true,
+    };
+
+    setAllocations(prev => [...prev, newAllocation]);
+    toast.success('Teacher allocated successfully');
+    onAllocationUpdated?.();
+    setLoading(false);
   };
 
-  const handleRemoveTeacher = async (allocationId: string) => {
+  const handleRemoveTeacher = (allocationId: string) => {
     if (!confirm('Remove this teacher allocation?')) return;
-
-    try {
-      const res = await fetch(
-        `/api/allocations/teacher-subject?id=${allocationId}`,
-        { method: 'DELETE' }
-      );
-
-      if (!res.ok) throw new Error('Failed to delete');
-      toast.success('Teacher removed from subject');
-      if (selectedSubject) {
-        fetchAllocationsForSubject(selectedSubject);
-      }
-      onAllocationUpdated?.();
-    } catch (err) {
-      console.error('Error removing teacher:', err);
-      toast.error('Failed to remove teacher');
-    }
+    setAllocations(prev => prev.filter(a => a._id !== allocationId));
+    toast.success('Teacher removed from subject');
+    onAllocationUpdated?.();
   };
 
-  const allocatedTeacherIds = new Set(
-    allocations.map((a) => a.teacherId._id)
-  );
-
-  const unallocatedTeachers = availableTeachers.filter(
-    (t) => !allocatedTeacherIds.has(t._id)
-  );
+  const subjectAllocations = allocations.filter(a => a.subjectId._id === selectedSubject);
+  const allocatedTeacherIds = new Set(subjectAllocations.map(a => a.teacherId._id));
+  const unallocatedTeachers = availableTeachers.filter(t => !allocatedTeacherIds.has(t._id));
 
   return (
     <div className={styles.container}>
@@ -225,7 +181,7 @@ export default function SubjectTeacherAllocation({
 
           <div className={styles.section}>
             <h4 className={styles.sectionTitle}>Currently Allotted Teachers</h4>
-            {allocations.length === 0 ? (
+            {subjectAllocations.length === 0 ? (
               <p className={styles.empty}>No teachers allocated yet</p>
             ) : (
               <table className={styles.table}>
@@ -238,7 +194,7 @@ export default function SubjectTeacherAllocation({
                   </tr>
                 </thead>
                 <tbody>
-                  {allocations.map((alloc) => (
+                  {subjectAllocations.map((alloc) => (
                     <tr key={alloc._id}>
                       <td>{alloc.teacherId.name}</td>
                       <td>

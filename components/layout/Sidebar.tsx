@@ -1,7 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { signOut } from 'next-auth/react';
+import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import styles from './Sidebar.module.css';
 
@@ -126,6 +125,7 @@ const navItems = [
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
 
   return (
@@ -204,7 +204,7 @@ export default function Sidebar() {
         </div>
         <button
           className={styles.signOutBtn}
-          onClick={() => signOut({ callbackUrl: '/' })}
+          onClick={() => router.push('/')}
           title="Sign out"
         >
           <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">

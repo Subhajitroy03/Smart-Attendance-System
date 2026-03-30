@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect, useCallback } from 'react';
+import { useState } from 'react';
 import toast from 'react-hot-toast';
 import Modal from '@/components/ui/Modal';
 import { FormInput, FormSelect, Button, FormRow, FormActions } from '@/components/ui/FormComponents';
@@ -47,24 +47,6 @@ export default function StudentsPage() {
   const [saving, setSaving] = useState(false);
   const [viewStudent, setViewStudent] = useState<Student | null>(null);
 
-  const fetchStudents = useCallback(async () => {
-    try {
-      const params = new URLSearchParams();
-      if (filterDept) params.set('department', filterDept);
-      if (filterSem) params.set('semester', filterSem);
-      if (search) params.set('search', search);
-      const res = await fetch(`/api/students?${params}`);
-      if (res.ok) {
-        const data = await res.json();
-        setStudents(data);
-      }
-    } catch {
-      // Use demo data
-    }
-  }, [filterDept, filterSem, search]);
-
-  useEffect(() => { fetchStudents(); }, [fetchStudents]);
-
   const openAddModal = () => {
     setEditingStudent(null);
     setForm(emptyForm);
@@ -85,57 +67,25 @@ export default function StudentsPage() {
       return;
     }
     setSaving(true);
-    try {
-      const url = editingStudent ? `/api/students/${editingStudent._id}` : '/api/students';
-      const method = editingStudent ? 'PUT' : 'POST';
-      const res = await fetch(url, {
-        method,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      });
-      if (res.ok) {
-        toast.success(editingStudent ? 'Student updated!' : 'Student added!');
-        setModalOpen(false);
-        fetchStudents();
-      } else {
-        // Demo mode
-        const newStudent = { ...form, _id: Date.now().toString() };
-        if (editingStudent) {
-          setStudents(prev => prev.map(s => s._id === editingStudent._id ? { ...form, _id: editingStudent._id } : s));
-          toast.success('Student updated!');
-        } else {
-          setStudents(prev => [...prev, newStudent]);
-          toast.success('Student added!');
-        }
-        setModalOpen(false);
-      }
-    } catch {
-      const newStudent = { ...form, _id: Date.now().toString() };
-      setStudents(prev => [...prev, newStudent]);
-      toast.success('Student added! (Demo mode)');
-      setModalOpen(false);
-    } finally {
-      setSaving(false);
+    await new Promise(r => setTimeout(r, 600));
+    if (editingStudent) {
+      setStudents(prev => prev.map(s => s._id === editingStudent._id ? { ...form, _id: editingStudent._id } : s));
+      toast.success('Student updated!');
+    } else {
+      setStudents(prev => [...prev, { ...form, _id: Date.now().toString() }]);
+      toast.success('Student added!');
     }
+    setModalOpen(false);
+    setSaving(false);
   };
 
-  const handleDelete = async (id: string) => {
+  const handleDelete = (id: string) => {
     if (!confirm('Are you sure you want to delete this student?')) return;
-    try {
-      await fetch(`/api/students/${id}`, { method: 'DELETE' });
-    } catch { /* noop */ }
     setStudents(prev => prev.filter(s => s._id !== id));
     toast.success('Student removed');
   };
 
-  const handleVerify = async (s: Student) => {
-    try {
-      await fetch(`/api/students/${s._id}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...s, isVerified: !s.isVerified }),
-      });
-    } catch { /* noop */ }
+  const handleVerify = (s: Student) => {
     setStudents(prev => prev.map(st => st._id === s._id ? { ...st, isVerified: !st.isVerified } : st));
     toast.success(s.isVerified ? 'Student unverified' : 'Student verified!');
   };
